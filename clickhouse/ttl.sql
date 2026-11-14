@@ -1,0 +1,4 @@
+ALTER TABLE IF EXISTS traces MODIFY TTL toDateTime(timestamp) + INTERVAL 14 DAY;
+ALTER TABLE IF EXISTS observations MODIFY TTL toDateTime(timestamp) + INTERVAL 14 DAY;
+ALTER TABLE IF EXISTS scores MODIFY TTL toDateTime(timestamp) + INTERVAL 14 DAY;
+ALTER TABLE IF EXISTS event_log MODIFY TTL toDateTime(timestamp) + INTERVAL 14 DAY;
