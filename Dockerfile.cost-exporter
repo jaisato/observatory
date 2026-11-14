@@ -1,0 +1,4 @@
+FROM python:3.12-alpine
+COPY scripts/serve_metrics.py /srv/serve_metrics.py
+EXPOSE 9100
+CMD ["python", "/srv/serve_metrics.py"]
