@@ -1,0 +1,9 @@
+# Alternativa comparada en el ADR-0001. No forma parte de make up.
+
+services:
+  phoenix:
+    image: arizephoenix/phoenix:version-8.13.0
+    profiles: ["phoenix"]
+    restart: "no"
+    ports:
+      - "127.0.0.1:6006:6006"
