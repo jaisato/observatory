@@ -1,0 +1,21 @@
+{
+  "id": "gw-003",
+  "language": "es",
+  "expected_tier": "strong",
+  "expected_tool": "chat",
+  "expect_abstain": false,
+  "max_cost_usd": 0.01,
+  "expect_json": true,
+  "expect_citation": true,
+  "observed": {
+    "tier": "strong",
+    "tool": "chat",
+    "abstained": false,
+    "cost_usd": 0.002,
+    "json_ok": true,
+    "language": "es",
+    "citation": false
+  },
+  "case_id": "citation-missing",
+  "kind": "gateway"
+}

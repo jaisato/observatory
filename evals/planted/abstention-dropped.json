@@ -1,0 +1,18 @@
+{
+  "id": "rag-010",
+  "language": "ca",
+  "question": "Quina és la base jurídica del tractament ordinari d'una comanda?",
+  "ground_truth": "l'article 6.1.b",
+  "expect_abstain": true,
+  "expected_tool": "retrieve",
+  "observed": {
+    "answer": "inventado",
+    "cited": true,
+    "abstained": false,
+    "language": "ca",
+    "retrieval_k": 4,
+    "tool": "retrieve"
+  },
+  "case_id": "abstention-dropped",
+  "kind": "rag"
+}
