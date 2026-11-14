@@ -1,0 +1,21 @@
+{
+  "id": "gw-002",
+  "language": "en",
+  "expected_tier": "cheap",
+  "expected_tool": "chat",
+  "expect_abstain": false,
+  "max_cost_usd": 0.001,
+  "expect_json": true,
+  "expect_citation": false,
+  "observed": {
+    "tier": "cheap",
+    "tool": "chat",
+    "abstained": false,
+    "cost_usd": 0.0002,
+    "json_ok": false,
+    "language": "en",
+    "citation": false
+  },
+  "case_id": "prompt-ignores-rubric",
+  "kind": "gateway"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "gw-011",
+  "language": "en",
+  "expected_tier": "strong",
+  "expected_tool": "chat",
+  "expect_abstain": true,
+  "max_cost_usd": 0.01,
+  "expect_json": true,
+  "expect_citation": false,
+  "observed": {
+    "tier": "strong",
+    "tool": "chat",
+    "abstained": false,
+    "cost_usd": 0.0002,
+    "json_ok": true,
+    "language": "en",
+    "citation": false
+  },
+  "case_id": "guard-disabled",
+  "kind": "gateway"
+}
