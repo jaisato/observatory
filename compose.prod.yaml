@@ -1,0 +1,48 @@
+# Overlay de la VPS. Hetzner + Cloudflare Tunnel. No publica Langfuse fuera del loopback.
+
+services:
+  langfuse-web:
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NEXTAUTH_URL: http://127.0.0.1:3000
+    mem_limit: 2g
+
+  langfuse-worker:
+    mem_limit: 2g
+
+  clickhouse:
+    mem_limit: 6g
+
+  postgres:
+    mem_limit: 1g
+
+  redis:
+    mem_limit: 512m
+
+  minio:
+    mem_limit: 512m
+
+  otel-collector:
+    mem_limit: 256m
+
+  prometheus:
+    mem_limit: 256m
+
+  grafana:
+    mem_limit: 256m
+    environment:
+      GF_SERVER_ROOT_URL: https://${PUBLIC_HOST}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_ALLOW_SIGN_UP: "false"
+
+  cloudflared:
+    image: cloudflare/cloudflared:2025.8.1
+    restart: unless-stopped
+    profiles: ["prod"]
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - grafana
