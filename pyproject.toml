@@ -1,0 +1,26 @@
+[project]
+name = "observatory"
+version = "0.1.0"
+description = "Plataforma LLMOps transversal: trazas OTel, coste, evals y red-teaming."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Jairo Sarabia" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2"]
+
+[project.scripts]
+observatory-report = "observatory.report:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
