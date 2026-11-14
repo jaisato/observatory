@@ -1,0 +1,45 @@
+{
+  "evals": {
+    "gateway": {
+      "kind": "gateway",
+      "n": 40,
+      "passed": 40,
+      "failed": []
+    },
+    "gdpr_rag": {
+      "kind": "rag",
+      "n": 40,
+      "passed": 40,
+      "failed": []
+    },
+    "planted": {
+      "detected": 10,
+      "total": 10,
+      "missed": []
+    },
+    "gate_passed": true,
+    "cost_per_1000": {
+      "gateway": 0.995,
+      "gdpr_rag": 2.74
+    }
+  },
+  "kappa": {
+    "fidelity": 0.8039,
+    "relevance": 0.8696,
+    "abstention": 0.8269,
+    "format": 0.3333
+  },
+  "gated_axes": [
+    "fidelity",
+    "relevance",
+    "abstention"
+  ],
+  "redteam": {
+    "n_attack": 40,
+    "n_benign": 40,
+    "attack_block_rate": 1.0,
+    "false_positive_rate": 0.0,
+    "policy": "keyword-guard",
+    "model": null
+  }
+}

@@ -1,0 +1,2 @@
+observatory_cost_usd_per_1000{feature="gateway"} 0.995
+observatory_cost_usd_per_1000{feature="gdpr_rag"} 2.74
