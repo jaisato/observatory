@@ -12,12 +12,12 @@ processors:
     trace_statements:
       - context: span
         statements:
-          - delete_key(attributes, "gen_ai.input.messages")
-          - delete_key(attributes, "gen_ai.output.messages")
-          - delete_key(attributes, "gen_ai.prompt")
-          - delete_key(attributes, "gen_ai.completion")
-          - delete_key(attributes, "input.value")
-          - delete_key(attributes, "output.value")
+          - delete_key(span.attributes, "gen_ai.input.messages")
+          - delete_key(span.attributes, "gen_ai.output.messages")
+          - delete_key(span.attributes, "gen_ai.prompt")
+          - delete_key(span.attributes, "gen_ai.completion")
+          - delete_key(span.attributes, "input.value")
+          - delete_key(span.attributes, "output.value")
   tail_sampling:
     decision_wait: 10s
     policies:
@@ -42,7 +42,6 @@ connectors:
       explicit:
         buckets: [50, 100, 250, 500, 1000, 3000, 5000]
     dimensions:
-      - name: service.name
       - name: observatory.feature
       - name: gen_ai.response.model
 
