@@ -5,7 +5,7 @@
 
 ## Decisión
 
-Observatory opera Langfuse self-host. El tag pinneado es `4.80.0` (`docker.langfuse.com/langfuse/langfuse` y `langfuse-worker`). El compose oficial de esa línea ya no es el v3 del brief: la release vigente el 14-nov-2026 es v4. ClickHouse queda en `clickhouse/clickhouse-server:26.3.62.3`, la imagen que fija el compose oficial. Postgres `17.6-alpine`, Redis `7.4.6-alpine`, MinIO `RELEASE.2025-09-07T16-13-09Z`.
+Observatory opera Langfuse self-host. El tag pinneado es `4.80.0` (`docker.langfuse.com/langfuse/langfuse` y `langfuse-worker`). El compose oficial de esa línea ya no es el v3 del brief: la release vigente el 14-nov-2026 es v4. ClickHouse queda en `clickhouse/clickhouse-server:26.3.62.3`, la imagen que fija el compose oficial. Postgres `17.6-alpine`, Redis `7.4.6-alpine`. MinIO es `cgr.dev/chainguard/minio` fijado al digest `sha256:18c8fa28697b25e0f34c6faae171079e88a03efb8e76a21d3b5d07b4e3cbef3e` (15-nov-2026). `minio/minio` ya no está en Docker Hub. El arranque crea el bucket `langfuse` en el volumen.
 
 No se arrastra `latest`. No se despliega el AI gateway de Langfuse.
 
