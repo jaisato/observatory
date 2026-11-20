@@ -7,7 +7,7 @@
 
 Prometheus guarda 14 días (`--storage.tsdb.retention.time=14d`).
 
-ClickHouse, cuando el perfil Langfuse está en marcha y se pide de forma explícita, aplica TTL de 14 días a `traces`, `observations`, `scores` y `event_log`. MinIO expira `events/` y `media/` a los 14 días. El script `scripts/apply-retention.sh` imprime el plan y no toca los datos salvo `OBSERVATORY_APPLY_TTL=1`, porque el esquema lo crea Langfuse en el primer arranque y un ALTER a ciegas puede fallar si la columna temporal no se llama `timestamp`.
+ClickHouse, cuando el perfil Langfuse está en marcha y se pide de forma explícita, aplica TTL de 14 días. En Langfuse 4.80 las columnas reales son `timestamp` en `traces` y `scores`, y `start_time` en `observations` y `events_core`. La tabla `event_log` de versiones anteriores no existe. MinIO expira `events/` y `media/` a los 14 días. El script `scripts/apply-retention.sh` imprime el plan y no toca los datos salvo `OBSERVATORY_APPLY_TTL=1`. En el stack local se aplicó el 15-nov-2026: las cuatro tablas tienen TTL y MinIO expira `events/` y `media/` a los 14 días.
 
 El collector calcula métricas de span antes del tail sampling. Después conserva el 100 % de los errores, el 100 % de los spans de más de 3 segundos y el 10 % del resto.
 
