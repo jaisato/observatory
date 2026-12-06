@@ -6,7 +6,7 @@ No se crea la VPS desde este repositorio. Cuando exista, el procedimiento es est
 
 - Hetzner CX43 si hay stock: 8 vCPU, 16 GiB, 160 GiB. Un CX33 de 8 GiB no entra en el perfil Langfuse.
 - Ubuntu con Docker Engine nativo y el plugin Compose. Sin Kubernetes.
-- El código vive en `/opt/observatory`. `git clone` del repo privado.
+- El código vive en `/opt/observatory`: `git clone https://github.com/jaisato/observatory.git` (el repositorio es público desde el 6-12-2026).
 
 ## Secretos
 
